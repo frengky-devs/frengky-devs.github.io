@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leftover privacy policy · Frengky Devs</title>
+  <meta name="description" content="Privacy policy for Leftover, a macOS app by Frengky Devs.">
+  <link rel="canonical" href="https://frengky-devs.github.io/leftover/privacy.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Frengky Devs">
+  <meta property="og:url" content="https://frengky-devs.github.io/leftover/privacy.html">
+  <meta property="og:title" content="Leftover privacy policy · Frengky Devs">
+  <meta property="og:description" content="Privacy policy for Leftover, a macOS app by Frengky Devs.">
+  <meta property="og:image" content="https://frengky-devs.github.io/leftover/img/main-window.webp">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="941">
+  <meta property="og:image:alt" content="Leftover's main window with a list of items and the reason for the selected one.">
+  <meta name="theme-color" content="#fbfcfd" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../assets/favicon.svg" alt="" width="24" height="24">Frengky Devs</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../#projects">Projects</a></li>
+          <li><a href="../#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap policy">
+    <h1>Leftover privacy policy</h1>
+    <p class="muted">Effective date: 24 December 2026</p>
+
+    <p>This policy covers Leftover, the macOS app and its <code>leftover</code> command-line tool, made by Frengky Devs.</p>
+
+    <div class="summary">
+      <p><strong>In short:</strong> Leftover runs entirely on your Mac. It has no network access and no analytics, and it collects no data.</p>
+    </div>
+
+    <h2>Data we collect</h2>
+    <p>None. Leftover doesn't connect to the internet and doesn't send anything to us or to anyone else.</p>
+
+    <h2>What the app reads</h2>
+    <p>To find leftovers, Leftover reads file and folder information on your Mac: names, sizes, dates and file types in places like <code>~/Library</code>, hidden tool folders in your home folder and your project folders. It also checks which apps are installed or running, and the Git status of project folders.</p>
+    <p>To see which tool versions your projects use, it reads the contents of project files that name them, such as <code>package.json</code>, <code>.nvmrc</code> and Gradle files. It also checks which command-line tools are installed, and which login programs start what.</p>
+    <p>This all happens on your Mac, and the results are shown only to you.</p>
+    <p>macOS asks for your permission before Leftover can read your Documents folder. Folders macOS protects stay unreadable unless you give Leftover Full Disk Access yourself.</p>
+
+    <h2>What the app stores on your Mac</h2>
+    <p>Leftover keeps three things. They stay on your Mac and are never sent anywhere.</p>
+    <ul>
+      <li><strong>The last scan</strong>, so the app can show it when you open it again. It is saved in <code>~/Library/Application Support/LeftoverAI/<wbr>last-scan.json</code>, which only your user account can read. To stop remembering it and delete the file, turn off <strong>Remember the last scan</strong> in Settings.</li>
+      <li><strong>A log of your Keep, Move to Trash and Delete choices</strong>, with the measured facts about each item, in <code>~/Library/Application Support/LeftoverAI/<wbr>decisions.jsonl</code>. You can delete the file at any time.</li>
+      <li><strong>Your preferences</strong>, including the items you've chosen to Keep so they aren't suggested again, in <code>~/Library/Preferences/<wbr>dev.frengky.leftover.plist</code>. To delete them, quit Leftover and run <code>defaults delete dev.frengky.leftover</code> in Terminal.</li>
+    </ul>
+    <p>The command-line tool writes CSV or JSON files only where you ask it to. Those files, the last scan and the log contain your folder paths, so check them before you share them.</p>
+    <p>Leftover only moves files to the Trash, or deletes items marked Safe to remove, after you confirm.</p>
+
+    <h2>Apple Intelligence</h2>
+    <p>If you turn it on, Leftover can use Apple Intelligence to reword its explanations. This uses Apple's on-device model, and Leftover sends nothing over the network for it.</p>
+
+    <h2>Third parties</h2>
+    <p>Leftover contains no third-party advertising, analytics, tracking or crash-reporting code, and shares no data with anyone.</p>
+    <p>When you download Leftover from GitHub, GitHub handles the download under its own privacy policy. That is outside the app and outside our control.</p>
+
+    <h2>Children's privacy</h2>
+    <p>Leftover is a tool for Mac users and isn't directed at children. It collects no personal information from anyone, including children.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>If Leftover changes in a way that affects your data, this policy will be updated first. The new version will be posted at this same address with a new effective date.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about this policy or the app: <a href="mailto:frengky.devs@gmail.com">frengky.devs@gmail.com</a></p>
+
+    <p class="links"><a href="./">Back to Leftover</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="links">
+        <a href="mailto:frengky.devs@gmail.com">frengky.devs@gmail.com</a>
+        <a href="https://github.com/frengky-devs">GitHub</a>
+      </div>
+      <p>This site uses no cookies, trackers or analytics.</p>
+    </div>
+  </footer>
+</body>
+</html>

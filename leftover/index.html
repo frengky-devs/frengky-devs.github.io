@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leftover for Mac · Frengky Devs</title>
+  <meta name="description" content="Leftover is a free, open-source Mac app that finds what uninstalled apps and developer tools leave behind, and explains each item before you remove it.">
+  <link rel="canonical" href="https://frengky-devs.github.io/leftover/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Frengky Devs">
+  <meta property="og:url" content="https://frengky-devs.github.io/leftover/">
+  <meta property="og:title" content="Leftover for Mac · Frengky Devs">
+  <meta property="og:description" content="Leftover is a free, open-source Mac app that finds what uninstalled apps and developer tools leave behind, and explains each item before you remove it.">
+  <meta property="og:image" content="https://frengky-devs.github.io/leftover/img/main-window.webp">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="941">
+  <meta property="og:image:alt" content="Leftover's main window with a list of items and the reason for the selected one.">
+  <meta name="theme-color" content="#fbfcfd" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../assets/favicon.svg" alt="" width="24" height="24">Frengky Devs</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../#projects">Projects</a></li>
+          <li><a href="../#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero leftover">
+      <div class="wrap">
+        <div class="hero-text">
+          <div>
+            <h1 class="app-title"><img src="img/icon.webp" alt="" width="192" height="192">Leftover</h1>
+            <p class="lead">A Mac app that finds what uninstalled apps and developer tools leave behind. It explains each item in plain language, and you decide what goes.</p>
+          </div>
+          <div class="download">
+            <a class="button" href="https://github.com/frengky-devs/leftover/releases/latest">Download for Mac</a>
+            <p>Opens the GitHub release page. Needs macOS 26 or later, on Apple silicon or Intel. Free and open source (MIT license). <a href="#open-anyway">Not notarized by Apple, so macOS warns you the first time</a>.</p>
+          </div>
+        </div>
+        <picture class="window">
+          <source media="(max-width: 36rem)" srcset="img/detail-narrow.webp" width="484" height="398">
+          <img src="img/main-window.webp" width="1600" height="941" alt="Leftover's main window. A table lists caches and build folders. A panel explains why the selected Gradle cache is safe to remove.">
+        </picture>
+      </div>
+    </div>
+    <p class="wrap window-note">The main window, with made-up demo data. <a href="img/main-window.webp">Open the main window at full size</a></p>
+
+    <section class="wrap section" aria-labelledby="short-title">
+      <h2 id="short-title">In short</h2>
+      <div class="trio benefits">
+        <div>
+          <h3>It explains each item</h3>
+          <p>You see the reason for every suggestion, and the facts Leftover measured.</p>
+        </div>
+        <div>
+          <h3>Nothing moves until you confirm</h3>
+          <p>Removed items go to the Trash, and Put Back restores them until you empty it.</p>
+        </div>
+        <div>
+          <h3>Nothing leaves your Mac</h3>
+          <p>The app has no network access and no analytics.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" aria-labelledby="decides-title">
+      <h2 id="decides-title">How it decides</h2>
+      <p>Leftover measures facts about each item. Is the app installed or running? Does a project still use this tool version? Does Git ignore this folder? Fixed rules and a table of known apps turn those facts into one of three suggestions.</p>
+      <dl class="trio suggestions">
+        <div>
+          <dt class="safe"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m6.5 10.3 2.4 2.4 4.6-5.2"/></svg>Safe to remove</dt>
+          <dd>There is a positive reason. For example, it is a cache folder that is not known to hold your own data, or build output that sits next to its build file and is ignored by Git.</dd>
+        </div>
+        <div>
+          <dt class="check"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 18.5 17h-17zM10 8v4M10 14.4v.1"/></svg>Check first</dt>
+          <dd>It may hold your data, or Leftover does not know enough. Cookies, unknown folders and anything it could not read are here.</dd>
+        </div>
+        <div>
+          <dt class="keep"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="8.5" rx="1.5"/><path d="M6.5 9V6a3.5 3.5 0 0 1 7 0v3"/></svg>Keep</dt>
+          <dd>It is in use, such as the active Node version, or you chose to keep it. Leftover will not move it.</dd>
+        </div>
+      </dl>
+      <p>If you turn on Apple Intelligence, it can reword the explanations on your Mac. It never changes a suggestion.</p>
+      <details>
+        <summary>Where it looks</summary>
+        <ul>
+          <li>App data in <code>~/Library</code>, such as caches, containers, logs and preferences.</li>
+          <li>Hidden tool folders in your home folder, such as <code>~/.gradle</code> and <code>~/.npm</code>.</li>
+          <li>Developer tool versions, such as old Node, Rust and Android SDK versions, and Xcode's build data.</li>
+          <li>Login programs in <code>~/Library/LaunchAgents</code>, suggested only when the program they start is gone.</li>
+          <li>Project build output, such as <code>node_modules</code>, <code>build</code> and <code>.venv</code>.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="wrap section" aria-labelledby="safety-title">
+      <h2 id="safety-title">What keeps your files safe</h2>
+      <div class="columns">
+        <div>
+          <ul>
+            <li><strong>Nothing moves until you confirm.</strong> You see each item and its size first, with a warning for Check first items and running apps.</li>
+            <li><strong>Removed items go to the Trash.</strong> Put Back (⌘Z) restores the last batch until you empty the Trash. Emptying the Trash is what frees the space.</li>
+            <li><strong>Deleting right away is limited.</strong> Only Safe to remove items can skip the Trash. That needs a separate confirmation and cannot be undone.</li>
+          </ul>
+          <h3>What it never touches</h3>
+          <ul>
+            <li>Anything outside your home folder, even through a symlink.</li>
+            <li>Items marked Keep, and folders that contain one.</li>
+            <li>Folders that changed since the scan. Leftover refuses to move them.</li>
+          </ul>
+          <p>No set of rules knows every app. Read the explanation before you remove something, and prefer the Trash.</p>
+        </div>
+        <figure>
+          <img src="img/confirm-dialog.webp" width="610" height="346" loading="lazy" alt="A confirmation titled Move 3 items (88 MB) to the Trash. It says you can put them back until you empty the Trash. It lists Gradle, build and Homebrew with their folders and sizes, above the buttons Cancel and Move to Trash.">
+          <figcaption>The confirmation before anything moves, with made-up demo data. <a href="img/confirm-trash.webp">Open the confirmation in its full window</a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <div class="columns">
+        <div>
+          <h2>Privacy</h2>
+          <ul>
+            <li>Everything runs on your Mac.</li>
+            <li>The app has no network access and no analytics.</li>
+            <li>It keeps your last scan, a log of your choices and your preferences on your Mac. You can delete all three.</li>
+          </ul>
+          <p>The <a href="privacy.html">Leftover privacy policy</a> says where each file is.</p>
+        </div>
+        <div>
+          <h2>What it does not cover</h2>
+          <ul>
+            <li>System-level leftovers: <code>/Library</code>, launch daemons, kernel extensions and system extensions.</li>
+            <li>macOS versions before 26.</li>
+            <li>Every app by name. This is an early version: the known-apps table covers common apps and grows with reports.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="wrap section" aria-labelledby="install-title">
+      <h2 id="install-title">Installing</h2>
+      <div class="columns">
+        <div class="download leftover">
+          <a class="button" href="https://github.com/frengky-devs/leftover/releases/latest">Download for Mac</a>
+          <p>Opens the GitHub release page. Needs macOS 26 or later, on Apple silicon or Intel. Free and open source (MIT license). <a href="#open-anyway">Not notarized by Apple, so macOS warns you the first time</a>.</p>
+        </div>
+        <div>
+          <ol>
+            <li>Download <code>Leftover-x.y.z.zip</code> from the <a href="https://github.com/frengky-devs/leftover/releases/latest">latest release</a> and unzip it.</li>
+            <li>Move Leftover to Applications and open it. macOS says it can't verify the developer. Click <strong>Done</strong>.</li>
+            <li>Open <strong>System Settings › Privacy &amp; Security</strong> and click <strong>Open Anyway</strong> next to Leftover.</li>
+          </ol>
+          <h3 id="open-anyway">What "Open Anyway" means</h3>
+          <p>Leftover is not notarized by Apple. macOS cannot confirm who built the app, and you choose to run it anyway. If you don't want that, you can <a href="https://github.com/frengky-devs/leftover#build-and-run">build it from source</a>.</p>
+          <h3>Access to your folders</h3>
+          <p>During the first scan, macOS asks for access to your Documents folder. Leftover uses it to find build output and to see which tool versions your projects use. Some folders stay private unless you allow Full Disk Access in System Settings.</p>
+        </div>
+      </div>
+      <details>
+        <summary>Updates</summary>
+        <p>Leftover does not update itself. To update, download the new release and replace the app in Applications. macOS may ask you to allow access to your folders again after an update.</p>
+      </details>
+      <details>
+        <summary>Removing Leftover</summary>
+        <p>Quit Leftover and move the app to the Trash. Then delete its data: the folder <code>~/Library/Application Support/<wbr>LeftoverAI</code>, and the preferences, by running <code>defaults delete dev.frengky.leftover</code> in Terminal.</p>
+      </details>
+    </section>
+
+    <section class="wrap section split" aria-labelledby="help-title">
+      <h2 id="help-title">Source and help</h2>
+      <ul>
+        <li><a href="https://github.com/frengky-devs/leftover">Read the source code</a> on GitHub.</li>
+        <li><a href="https://github.com/frengky-devs/leftover/issues">Open an issue</a> to report a bug or a wrong suggestion.</li>
+        <li><a href="https://github.com/frengky-devs/leftover/security">Report a security problem</a> in private, with "Report a vulnerability".</li>
+        <li>Ask anything else by email: <a href="mailto:frengky.devs@gmail.com">frengky.devs@gmail.com</a>.</li>
+      </ul>
+    </section>
+
+    <section class="wrap section" aria-labelledby="more-title">
+      <h2 id="more-title">More from Frengky Devs</h2>
+      <div class="projects">
+        <article class="project lantern">
+          <picture>
+            <source media="(max-width: 36rem)" srcset="../assets/img/lantern-drift-narrow.webp" width="720" height="480">
+            <img class="still" src="../assets/img/lantern-drift.webp" width="1280" height="854" loading="lazy" alt="A dive in Lantern Drift. A small anglerfish swims in the pool of light from its amber lure, with glowing plankton around it and pink jellyfish close by. Counters show the depth, the plankton eaten and the lure light left.">
+          </picture>
+          <div class="about">
+            <p class="kind">Browser game</p>
+            <h3>Lantern Drift</h3>
+            <p>You are an anglerfish, and your lure is the only light down there: eat glowing plankton to keep it burning and stay clear of the jellyfish.</p>
+            <div class="actions">
+              <a class="button" href="../lantern-drift/">Play in your browser</a>
+              <a href="https://github.com/frengky-devs/lantern-drift">Source code<span class="visually-hidden"> of Lantern Drift</span></a>
+            </div>
+            <p class="facts">Browser game · free · mouse, touch or keyboard</p>
+          </div>
+        </article>
+        <article class="project prompts">
+          <figure>
+            <div class="sheet">
+              <p><strong>Review `auth/` — findings report.</strong></p>
+              <p>Context: `auth/` signs users in and issues session tokens. Since the last release, some users are signed out at random. Clock drift is already ruled out. I am optimizing for correctness first, then for a small fix.</p>
+              <p>Task: review `auth/` and report what is wrong. This ends in a report. Do not edit or commit, because I will pick which findings to fix.</p>
+            </div>
+          </figure>
+          <div class="about">
+            <p class="kind">Prompt library</p>
+            <h3>Prompt Templates</h3>
+            <p>Short prompts for people who hand tasks to a coding agent: reviews, audits, builds and migrations.</p>
+            <div class="actions">
+              <a class="button" href="https://github.com/frengky-devs/prompt-templates">Browse on GitHub</a>
+            </div>
+            <p class="facts">Prompt library · free · Markdown · MIT license</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="links">
+        <a href="mailto:frengky.devs@gmail.com">frengky.devs@gmail.com</a>
+        <a href="https://github.com/frengky-devs">GitHub</a>
+      </div>
+      <p>This site uses no cookies, trackers or analytics.</p>
+    </div>
+  </footer>
+</body>
+</html>
