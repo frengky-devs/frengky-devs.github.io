@@ -44,6 +44,13 @@
   --accent: #9c3a0c;
   --on-accent: #ffffff;
 }
+.factotum {
+  --surface: #cbe8e4;
+  --text: #06302f;
+  --text-muted: #2f5452;
+  --accent: #00605f;
+  --on-accent: #ffffff;
+}
 .lantern {
   --surface: #06222e;
   --text: #e8f3f5;
@@ -80,6 +87,13 @@
     --text-muted: #dfbca6;
     --accent: #ffb07a;
     --on-accent: #2a1206;
+  }
+  .factotum {
+    --surface: #0b3b3b;
+    --text: #e2f4f1;
+    --text-muted: #a9ccc8;
+    --accent: #8fdcd3;
+    --on-accent: #06302f;
   }
   .prompts {
     --surface: #2d2f27;
@@ -489,7 +503,8 @@ main .window-note {
   font-size: 0.9375rem;
   line-height: 1.5;
 }
-.download.leftover {
+.download.leftover,
+.download.factotum {
   align-self: start;
   padding: clamp(1.25rem, 0.75rem + 2vw, 2.25rem);
   border-radius: var(--radius);
@@ -497,6 +512,27 @@ main .window-note {
 }
 @media (min-width: 56rem) {
   .hero-text { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+}
+
+/* Factotum's phone screens, side by side; a narrow screen leaves out the third. */
+.phones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2vw, 1.75rem);
+}
+.phones img {
+  width: 100%;
+  border: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
+  border-radius: clamp(0.75rem, 1.8vw, 1.5rem);
+}
+.hero .phones {
+  max-width: 60rem;
+  margin-inline: auto;
+}
+.factotum .app-title img { border-radius: 22%; }
+@media (max-width: 36rem) {
+  .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .phones img:nth-child(3) { display: none; }
 }
 
 /* Three things side by side */
@@ -607,6 +643,7 @@ summary:hover { color: var(--accent); }
     --on-brand: #000;
   }
   .leftover,
+  .factotum,
   .lantern,
   .prompts {
     --surface: #fff;
